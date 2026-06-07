@@ -1,0 +1,103 @@
+@import "tailwindcss";
+
+/* Enable class-based dark mode (.dark on <html>) so `dark:` utilities work. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  /* ── Light theme (default) — Claude warm "cloud / clay" palette ── */
+  :root {
+    --color-bg: 250 249 245;       /* #FAF9F5 warm ivory          */
+    --color-surface: 255 255 255;  /* #FFFFFF cards               */
+    --color-elevated: 245 243 236; /* #F5F3EC subtle raised areas */
+    --color-border: 230 226 216;   /* #E6E2D8                     */
+    --color-text: 30 29 26;        /* #1E1D1A near-black warm     */
+    --color-muted: 104 100 92;     /* #68645C warm gray           */
+    --color-accent: 194 90 51;     /* #C25A33 deep clay (AA text) */
+    --color-accent-soft: 217 119 87;/* #D97757 Claude coral        */
+    --tint: 0 0 0;                 /* base for subtle hover tints  */
+    --tint-strength: 0.04;
+  }
+
+  /* ── Dark theme — warm charcoal, brighter coral ── */
+  .dark {
+    --color-bg: 31 30 28;          /* #1F1E1C                     */
+    --color-surface: 38 37 34;     /* #262522                     */
+    --color-elevated: 46 44 41;    /* #2E2C29                     */
+    --color-border: 60 57 52;      /* #3C3934                     */
+    --color-text: 245 244 239;     /* #F5F4EF                     */
+    --color-muted: 161 156 146;    /* #A19C92                     */
+    --color-accent: 217 119 87;    /* #D97757 Claude coral        */
+    --color-accent-soft: 230 142 90;/* #E68E5A                     */
+    --tint: 255 255 255;
+    --tint-strength: 0.05;
+  }
+
+  * {
+    border-color: rgb(var(--color-border));
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+
+  body {
+    background-color: rgb(var(--color-bg));
+    color: rgb(var(--color-text));
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    @apply antialiased;
+    transition: background-color 0.4s ease, color 0.4s ease;
+  }
+
+  ::selection {
+    background-color: rgb(var(--color-accent-soft) / 0.25);
+  }
+
+  :focus-visible {
+    outline: 2px solid rgb(var(--color-accent));
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+}
+
+@layer utilities {
+  .text-accent { color: rgb(var(--color-accent)); }
+  .text-accent-soft { color: rgb(var(--color-accent-soft)); }
+  .bg-accent { background-color: rgb(var(--color-accent)); }
+  .bg-surface { background-color: rgb(var(--color-surface)); }
+  .bg-elevated { background-color: rgb(var(--color-elevated)); }
+  .bg-base { background-color: rgb(var(--color-bg)); }
+  .border-subtle { border-color: rgb(var(--color-border)); }
+  .text-muted { color: rgb(var(--color-muted)); }
+
+  /* Theme-aware subtle hover/fill tint (works in both light & dark) */
+  .tint { background-color: rgb(var(--tint) / var(--tint-strength)); }
+  .hover-tint:hover { background-color: rgb(var(--tint) / var(--tint-strength)); }
+
+  .glass {
+    background: rgb(var(--color-surface) / 0.72);
+    backdrop-filter: blur(12px) saturate(140%);
+    -webkit-backdrop-filter: blur(12px) saturate(140%);
+    border: 1px solid rgb(var(--color-border) / 0.7);
+  }
+
+  .gradient-text {
+    background: linear-gradient(
+      135deg,
+      rgb(var(--color-accent)) 0%,
+      rgb(var(--color-accent-soft)) 55%,
+      #e0a458 100%
+    );
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+}

@@ -1,0 +1,12 @@
+{
+  // Cloudflare Workers config for an assets-only (static site) deployment.
+  // Docs: https://developers.cloudflare.com/workers/static-assets/
+  "name": "portfolio-2026",
+  "compatibility_date": "2026-06-08",
+  "assets": {
+    // Vite outputs the production build here (relative to this file).
+    "directory": "./dist",
+    // Serve index.html (200) for any unmatched path — correct for an SPA.
+    "not_found_handling": "single-page-application"
+  }
+}
